@@ -1,0 +1,340 @@
+{
+  "descricao": "falta ABC 3F_B6_FAIL em L0607, R_f = 1e-06 ohm, de 20 ms a permanente; DJ_V06-V07 (V06 -> L0607): abre 120 ms, fecha 620.495/619.011/619.371 ms; DJ_V07-V06 (V07 -> L0706): abre 140 ms, fecha 640 ms; para-raios PR6 em L0607; para-raios PR7 em L0706",
+  "atp": "IEEE14.atp",
+  "V_base_kV": 408.24829,
+  "maxit_pr": 100,
+  "save_every": 1,
+  "saidas_plt": true,
+  "reconnect": [
+    {
+      "buses": ["V06", "V07"],
+      "replace": {
+        "V06": "L0607",
+        "V07": "L0706"
+      }
+    }
+  ],
+  "breakers": [
+    {
+      "name": "DJ_V06-V07",
+      "bus_from": "V06",
+      "bus_to": "L0607",
+      "phases": "ABC",
+      "closed0": true,
+      "commands": [
+        ["open", 0.12],
+        [
+          "close",
+          [0.62049456, 0.61901102, 0.61937136]
+        ]
+      ],
+      "R_on": 1e-06,
+      "R_off": 1e10
+    },
+    {
+      "name": "DJ_V07-V06",
+      "bus_from": "V07",
+      "bus_to": "L0706",
+      "phases": "ABC",
+      "closed0": true,
+      "commands": [
+        ["open", 0.14],
+        ["close", 0.64]
+      ],
+      "R_on": 1e-06,
+      "R_off": 1e10
+    }
+  ],
+  "arresters": [
+    {
+      "name": "PR6",
+      "nodes": ["L0607A", "L0607B", "L0607C"],
+      "V_unit": "V",
+      "V": [650000, 661861.9472, 859083.8275, 903427.9079, 936520.5053, 969613.1026, 992777.9208],
+      "I_A": [1e-10, 0.0028, 100, 500, 1000, 2000, 2800]
+    },
+    {
+      "name": "PR7",
+      "nodes": ["L0706A", "L0706B", "L0706C"],
+      "V_unit": "V",
+      "V": [650000, 661861.9472, 859083.8275, 903427.9079, 936520.5053, 969613.1026, 992777.9208],
+      "I_A": [1e-10, 0.0028, 100, 500, 1000, 2000, 2800]
+    }
+  ],
+  "faults": [
+    {
+      "name": "3F_B6_FAIL",
+      "bus": "L0607",
+      "type": "ABC",
+      "R_f": 1e-06,
+      "t_fault": 0.02
+    }
+  ],
+  "plt_vars": [
+    "v_V06A",
+    "v_V06B",
+    "v_V06C",
+    "v_L0607A",
+    "v_L0607B",
+    "v_L0607C",
+    "v_L0706A",
+    "v_L0706B",
+    "v_L0706C",
+    "v_V07A",
+    "v_V07B",
+    "v_V07C",
+    "v_V06A_rms",
+    "v_V06B_rms",
+    "v_V06C_rms",
+    "v_V07A_rms",
+    "v_V07B_rms",
+    "v_V07C_rms",
+    "i_DJ_V06-V07_Fase_A",
+    "i_DJ_V06-V07_Fase_B",
+    "i_DJ_V06-V07_Fase_C",
+    "i_DJ_V07-V06_Fase_A",
+    "i_DJ_V07-V06_Fase_B",
+    "i_DJ_V07-V06_Fase_C",
+    "i_PR6*",
+    "i_PR7*",
+    "i_3F_B6_FAIL_Fase_*_rms",
+    "E_PR6*",
+    "E_PR7*",
+    "TOTAL_energia",
+    "flag_G",
+    "fechado_*",
+    "ativa_*",
+    "trecho_*"
+  ],
+  "rms_vars": [
+    "v_V06A",
+    "v_V06B",
+    "v_V06C",
+    "v_V07A",
+    "v_V07B",
+    "v_V07C",
+    "i_3F_B6_FAIL_Fase_*"
+  ],
+  "plots": [
+    {
+      "name": "tensoes_V06_V07",
+      "title": "Tensões instantâneas nas barras V06/V07 e nos terminais da linha (entre os disjuntores)",
+      "channels": [
+        {
+          "title": "Barra V06",
+          "ylabel": "V",
+          "vars": [
+            {
+              "within": ["v_V06A", "v_V06B", "v_V06C", "v_L0607A", "v_L0607B", "v_L0607C", "v_L0706A", "v_L0706B", "v_L0706C", "v_V07A", "v_V07B", "v_V07C"],
+              "glob": "v_V06A*"
+            },
+            {
+              "within": ["v_V06A", "v_V06B", "v_V06C", "v_L0607A", "v_L0607B", "v_L0607C", "v_L0706A", "v_L0706B", "v_L0706C", "v_V07A", "v_V07B", "v_V07C"],
+              "glob": "v_V06B*"
+            },
+            {
+              "within": ["v_V06A", "v_V06B", "v_V06C", "v_L0607A", "v_L0607B", "v_L0607C", "v_L0706A", "v_L0706B", "v_L0706C", "v_V07A", "v_V07B", "v_V07C"],
+              "glob": "v_V06C*"
+            }
+          ]
+        },
+        {
+          "title": "Terminal da linha, lado V06 (após o disjuntor)",
+          "ylabel": "V",
+          "vars": [
+            {
+              "within": ["v_V06A", "v_V06B", "v_V06C", "v_L0607A", "v_L0607B", "v_L0607C", "v_L0706A", "v_L0706B", "v_L0706C", "v_V07A", "v_V07B", "v_V07C"],
+              "glob": "v_L0607*"
+            }
+          ]
+        },
+        {
+          "title": "Terminal da linha, lado V07 (após o disjuntor)",
+          "ylabel": "V",
+          "vars": [
+            {
+              "within": ["v_V06A", "v_V06B", "v_V06C", "v_L0607A", "v_L0607B", "v_L0607C", "v_L0706A", "v_L0706B", "v_L0706C", "v_V07A", "v_V07B", "v_V07C"],
+              "glob": "v_L0706*"
+            }
+          ]
+        },
+        {
+          "title": "Barra V07",
+          "ylabel": "V",
+          "vars": [
+            {
+              "within": ["v_V06A", "v_V06B", "v_V06C", "v_L0607A", "v_L0607B", "v_L0607C", "v_L0706A", "v_L0706B", "v_L0706C", "v_V07A", "v_V07B", "v_V07C"],
+              "glob": "v_V07A*"
+            },
+            {
+              "within": ["v_V06A", "v_V06B", "v_V06C", "v_L0607A", "v_L0607B", "v_L0607C", "v_L0706A", "v_L0706B", "v_L0706C", "v_V07A", "v_V07B", "v_V07C"],
+              "glob": "v_V07B*"
+            },
+            {
+              "within": ["v_V06A", "v_V06B", "v_V06C", "v_L0607A", "v_L0607B", "v_L0607C", "v_L0706A", "v_L0706B", "v_L0706C", "v_V07A", "v_V07B", "v_V07C"],
+              "glob": "v_V07C*"
+            }
+          ]
+        }
+      ],
+      "t_ini": 0.0,
+      "t_fim": 0.8
+    },
+    {
+      "name": "tensoes_rms",
+      "title": "Tensão RMS (V)",
+      "channels": [
+        {
+          "title": "V06 e V07",
+          "ylabel": "V",
+          "vars": ["v_V06A_rms", "v_V06B_rms", "v_V06C_rms", "v_V07A_rms", "v_V07B_rms", "v_V07C_rms"]
+        }
+      ]
+    },
+    {
+      "name": "disjuntores",
+      "title": "Disjuntores da linha V06–V07",
+      "channels": [
+        {
+          "title": "Corrente - extremidade V06",
+          "ylabel": "A",
+          "vars": [
+            {
+              "within": ["i_DJ_V06-V07_Fase_A", "i_DJ_V06-V07_Fase_B", "i_DJ_V06-V07_Fase_C", "i_DJ_V07-V06_Fase_A", "i_DJ_V07-V06_Fase_B", "i_DJ_V07-V06_Fase_C"],
+              "glob": "*DJ_V06-V07*"
+            }
+          ]
+        },
+        {
+          "title": "Corrente - extremidade V07",
+          "ylabel": "A",
+          "vars": [
+            {
+              "within": ["i_DJ_V06-V07_Fase_A", "i_DJ_V06-V07_Fase_B", "i_DJ_V06-V07_Fase_C", "i_DJ_V07-V06_Fase_A", "i_DJ_V07-V06_Fase_B", "i_DJ_V07-V06_Fase_C"],
+              "glob": "*DJ_V07-V06*"
+            }
+          ]
+        },
+        {
+          "title": "Corrente nos para-raios PR6 (terminal V06) e PR7 (terminal V07)",
+          "ylabel": "A",
+          "vars": [
+            "i_PR6*",
+            "i_PR7*"
+          ]
+        },
+        {
+          "title": "Estado dos polos (1 = fechado)",
+          "ylabel": "",
+          "vars": [
+            {
+              "within": [
+                "flag_G",
+                "fechado_*",
+                "ativa_*",
+                "trecho_*"
+              ],
+              "glob": "fechado_*"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "falta_e_pararaios",
+      "title": "Falta e energia dos para-raios",
+      "channels": [
+        {
+          "title": "Corrente RMS da falta",
+          "ylabel": "A",
+          "vars": [
+            "i_3F_B6_FAIL_Fase_*_rms"
+          ]
+        },
+        {
+          "title": "Energia absorvida PR6",
+          "ylabel": "J",
+          "vars": [
+            {
+              "within": [
+                "E_PR6*",
+                "E_PR7*",
+                "TOTAL_energia"
+              ],
+              "glob": "*PR6_A*"
+            },
+            {
+              "within": [
+                "E_PR6*",
+                "E_PR7*",
+                "TOTAL_energia"
+              ],
+              "glob": "*PR6_B*"
+            },
+            {
+              "within": [
+                "E_PR6*",
+                "E_PR7*",
+                "TOTAL_energia"
+              ],
+              "glob": "*PR6_C*"
+            },
+            {
+              "within": [
+                "E_PR6*",
+                "E_PR7*",
+                "TOTAL_energia"
+              ],
+              "glob": "TOTAL*"
+            }
+          ]
+        },
+        {
+          "title": "Energia absorvida PR7",
+          "ylabel": "J",
+          "vars": [
+            {
+              "within": [
+                "E_PR6*",
+                "E_PR7*",
+                "TOTAL_energia"
+              ],
+              "glob": "*PR7_A*"
+            },
+            {
+              "within": [
+                "E_PR6*",
+                "E_PR7*",
+                "TOTAL_energia"
+              ],
+              "glob": "*PR7_B*"
+            },
+            {
+              "within": [
+                "E_PR6*",
+                "E_PR7*",
+                "TOTAL_energia"
+              ],
+              "glob": "*PR7_C*"
+            },
+            {
+              "within": [
+                "E_PR6*",
+                "E_PR7*",
+                "TOTAL_energia"
+              ],
+              "glob": "TOTAL*"
+            }
+          ]
+        },
+        {
+          "title": "Flag de mudança em G",
+          "ylabel": "",
+          "vars": ["flag_G"]
+        }
+      ],
+      "t_ini": 0.0,
+      "t_fim": 0.8
+    }
+  ]
+}
